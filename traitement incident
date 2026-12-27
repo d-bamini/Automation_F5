@@ -1,0 +1,526 @@
+Méthodologie complète : analyser et résoudre un incident QRadar SOAR avec QRadar SIEM et AppWall
+
+Lorsqu'un incident est créé dans QRadar SOAR (Resilient), il ne faut pas simplement regarder son titre, constater qu'AppWall a bloqué ou non une attaque, puis clôturer le ticket.
+
+Il faut remonter à l'événement initial, comprendre le comportement de l'attaquant, vérifier les événements associés dans QRadar SIEM, puis déterminer si l'application et son serveur backend ont réellement été exposés.
+
+Dans ton environnement Radware AppWall 7.6.x, je te recommande une démarche en 3 niveaux :
+
+1. QRadar SOAR : comprendre le signalement et l'historique de l'incident.
+2. QRadar SIEM : analyser les événements, les IP, les attaques et leur chronologie.
+3. AppWall + Kibana : vérifier la décision de sécurité et déterminer si la requête a atteint le serveur Nginx/backend.
+
+L'objectif est de pouvoir justifier chaque résolution avec des preuves techniques.
+
+1. Première étape : analyser l'incident dans QRadar SOAR
+
+Dans ton interface SOAR en français, ouvre l'incident et examine les éléments suivants.
+
+Élément à examiner | Ce que tu dois rechercher
+Nom de l'incident | Quel type d'attaque est signalé ?
+Description | Quelle anomalie a déclenché l'incident ?
+Date de création | Quand l'incident a-t-il été créé ?
+Statut | Ouvert, en cours, résolu, etc.
+Gravité | Quel est le niveau de priorité ?
+Adresse IP source | Quelle IP est à l'origine de la requête ?
+Adresse IP destination | Quelle application ou infrastructure est visée ?
+AttackName | Quel type d'attaque AppWall a identifié ?
+WebApp | Quelle application Web est concernée ?
+Module AppWall | Quel module a détecté l'anomalie ?
+Action AppWall | BLOCK, PASS, ALLOW ou autre valeur selon le parsing
+Règle / signature | Quelle règle ou signature a déclenché l'alerte ?
+
+Attention : ne considère pas automatiquement un incident comme une attaque réussie. Un événement de sécurité peut être détecté sans que l'attaque ait abouti.
+
+Les 5 questions à te poser
+
+1. Quelle est l'IP source ?
+2. Quelle application est ciblée ?
+3. Quel comportement a été détecté ?
+4. AppWall a-t-il bloqué la requête ?
+5. Le serveur backend a-t-il reçu cette requête ?
+
+Tu dois également récupérer l'identifiant de l'offense QRadar et les identifiants des événements associés, lorsqu'ils sont disponibles.
+
+2. Deuxième étape : aller dans QRadar SIEM – Log Activity
+
+C'est l'étape la plus importante pour comprendre ce qui s'est réellement passé.
+
+Chemin :
+
+QRadar SIEM → Log Activity → Search
+
+Commence par rechercher les événements correspondant à l'incident.
+
+A. Rechercher avec l'IP source
+
+Utilise l'adresse IP source relevée dans SOAR.
+
+Filtres :
+
+- Source IP = IP de l'incident.
+- Période = date de l'incident, avec une marge avant et après.
+- Log Source Group = WAF, si ce groupe existe.
+- Log Source Type = Radware AppWall, si disponible.
+
+Ne te limite pas à l'événement qui a créé l'incident. Recherche également les autres événements de cette IP.
+
+B. Les champs à afficher dans QRadar
+
+Je te conseille de personnaliser les colonnes de Log Activity.
+
+Champ QRadar | Pourquoi le regarder ?
+Start Time | Date et heure de l'événement
+Event Name | Nature de l'événement
+Source IP | Origine de la requête
+Source Port | Port source
+Destination IP | Serveur ou équipement visé
+Destination Port | Port de destination
+Username | Utilisateur éventuellement concerné
+Magnitude | Importance globale
+Severity | Niveau de menace
+Credibility | Fiabilité de l'événement
+Log Source | Équipement ayant envoyé le log
+QID | Identification de l'événement
+Payload Information | Informations brutes de l'événement
+
+QRadar distingue notamment la gravité, la crédibilité et la pertinence. La magnitude est calculée à partir de ces éléments : ne confonds donc pas une magnitude élevée avec une preuve d'intrusion.
+
+IBM
+
++1
+
+C. Examiner le payload : une étape indispensable
+
+Double-clique sur chaque événement intéressant.
+
+Va dans :
+
+Event Information → Payload Information
+
+Le payload brut est particulièrement important pour AppWall.
+
+Tu dois rechercher :
+
+- L'URL ou le chemin demandé.
+- La méthode HTTP : GET, POST, PUT, DELETE.
+- Le User-Agent.
+- Le nom de l'attaque.
+- Le module concerné.
+- Le Rule ID.
+- Le statut HTTP, lorsqu'il est présent.
+- L'action de sécurité.
+- Les paramètres de la requête.
+- Les éventuels éléments suspects.
+
+Pourquoi ?
+
+Parce que certains champs ne sont pas correctement normalisés dans QRadar. Le payload peut contenir des informations absentes des colonnes habituelles. IBM recommande de l'examiner pendant l'investigation.
+
+IBM
+
++1
+
+D. Vérifier la chronologie des événements
+
+Ne regarde pas uniquement un événement isolé.
+
+Reconstitue la séquence :
+
+1. Premier événement
+   Première requête suspecte détectée.
+2. Événements suivants
+   Autres URL, paramètres, méthodes HTTP et attaques provenant de la même IP.
+3. Détection AppWall
+   Quel module a détecté le comportement ?
+4. Décision de sécurité
+   La requête a-t-elle été bloquée, autorisée ou laissée passer ?
+5. Après la détection
+   Y a-t-il eu d'autres tentatives ou des accès réussis ?
+
+Vérifie aussi les trois horodatages lorsqu'ils sont disponibles :
+
+- Log Source Time : heure enregistrée par l'équipement.
+- Start Time : heure de réception par QRadar.
+- Storage Time : heure de stockage de l'événement.
+
+Cela permet notamment de comprendre les décalages de collecte.
+
+IBM
+
++1
+
+3. Troisième étape : vérifier l'Offense dans QRadar
+
+Chemin :
+
+QRadar SIEM → Offenses → All Offenses
+
+Retrouve l'offense correspondant à l'incident SOAR.
+
+Examine :
+
+Élément | Analyse
+Offense ID | Correspondance avec SOAR
+Rule Name | Quelle règle a déclenché l'offense ?
+Source IP | Une ou plusieurs IP ?
+Destination IP | Quelle cible ?
+Event Count | Combien d'événements associés ?
+First Event | Première détection
+Last Event | Dernière détection
+Duration | Durée de l'activité
+Magnitude | Importance de l'offense
+Categories | Catégories d'événements
+Log Sources | Sources ayant contribué à l'offense
+
+Ensuite, ouvre les événements associés à l'offense.
+
+Point important : analyse également la règle de corrélation qui a créé l'offense. Vérifie ses conditions, ses tests et ses actions. Cela permet de comprendre pourquoi plusieurs événements ont été regroupés dans la même offense.
+
+IBM
+
++1
+
+Documentation : Guide IBM – Investigation des menaces QRadar (https://www.ibm.com/docs/en/qsip/7.5.0?topic=app-investigating-threats-in-qradar&utm_source=chatgpt.com).
+
+4. Quatrième étape : vérifier dans AppWall 7.6.x
+
+Maintenant, tu dois vérifier si AppWall a réellement appliqué une protection.
+
+Dans l'interface Radware AppWall, retrouve l'application concernée.
+
+A. Identifier le module responsable
+
+Examine les modules concernés :
+
+Module | Ce que tu dois rechercher
+Vulnerabilities | Tentative d'exploitation d'une vulnérabilité
+Database | Requête suspecte liée aux bases de données
+Custom Patterns | Correspondance avec un pattern personnalisé
+HTTP Protocol | Anomalie dans le protocole HTTP
+Access Control | Accès non autorisé
+DoS / protections associées | Comportement potentiellement abusif, selon les protections activées
+
+Les noms et fonctions disponibles dépendent de la configuration de ton AppWall.
+
+B. Vérifier le mode de fonctionnement
+
+C'est essentiel dans ton environnement.
+
+Pour le module concerné, vérifie :
+
+- Est-il activé pour cette WebApp ?
+- Est-il en mode passif ou actif ?
+- Est-ce que le module est configuré pour bloquer ?
+- Existe-t-il un Refinement qui exclut cette requête ?
+- La règle concernée est-elle en mode Learn, Report ou Block, selon les possibilités du module ?
+- Existe-t-il une exception sur l'URL, le paramètre ou le type de fichier ?
+
+Exemple concret : module Vulnerabilities en mode passif
+
+Module Vulnerabilities
+
+Passif
+
+Une tentative d'exploitation est détectée, mais le module n'empêche pas nécessairement la requête de continuer.
+
+Action à mener :
+
+1. Identifier la vulnérabilité détectée.
+2. Vérifier le Refinement associé.
+3. Identifier pourquoi le blocage n'a pas lieu.
+4. Évaluer le risque de passage vers le backend.
+5. Proposer le passage en mode actif après validation et tests.
+
+C. Vérifier les informations de sécurité
+
+Pour chaque événement, essaie de retrouver :
+
+- AttackName.
+- Rule ID.
+- WebAppName.
+- URL / URI.
+- Client IP.
+- Action.
+- Security Module.
+- Date et heure.
+- Motif de détection.
+
+Il faut ensuite faire correspondre ces éléments avec ceux de QRadar.
+
+Attention : ne modifie pas directement un Refinement pour faire disparaître une alerte. Il faut d'abord comprendre s'il s'agit d'un faux positif, d'une exception légitime ou d'une véritable tentative d'attaque.
+
+5. Cinquième étape : vérifier dans Kibana si le backend a reçu la requête
+
+C'est une vérification particulièrement importante dans ton architecture, puisque tu disposes des logs Nginx dans Kibana.
+
+Ton objectif est de répondre à cette question :
+
+L'adresse IP suspecte a-t-elle réellement atteint le serveur backend ?
+
+Chemin :
+
+Kibana → Discover → Data View des logs Nginx
+
+A. Rechercher l'IP suspecte
+
+Commence par rechercher :
+
+text
+
+source.ip : "IP_SOURCE"
+
+Remplace IP_SOURCE par l'adresse réelle.
+
+Définis une fenêtre temporelle autour de l'événement AppWall.
+
+B. Examiner les champs
+
+Champ Kibana | Utilité
+@timestamp | Date et heure
+source.ip | IP source
+user_agent.original | User-Agent
+url.path | Chemin demandé
+http.request.method | Méthode HTTP
+http.response.status_code | Code HTTP retourné
+destination.ip | Destination
+event.dataset | Type de journal
+message | Log brut Nginx
+
+Les noms exacts dépendent de ton parsing et de tes Data Views.
+
+C. Interpréter les résultats
+
+Résultat Nginx | Interprétation
+Aucun log correspondant | Pas de preuve de passage dans les logs consultés
+HTTP 200 | Le serveur a répondu avec succès
+HTTP 403 | Accès refusé par le composant ayant produit cette réponse
+HTTP 404 | Ressource non trouvée
+HTTP 500 | Erreur interne serveur
+HTTP 502 / 504 | Problème de communication ou de réponse du backend
+
+Attention : un HTTP 200 ne prouve pas une compromission. Un HTTP 403 ne prouve pas non plus qu'AppWall a bloqué la requête.
+
+Il faut corréler l'heure, l'IP, l'URI, la méthode HTTP et, idéalement, un identifiant de requête.
+
+D. Exemple de corrélation
+
+Scénario fictif : tentative d'accès à un fichier sensible
+
+QRadar
+
+AttackName : Predictable Resource Location
+
+Source IP : 10.10.10.25
+
+WebApp : Application A
+
+AppWall
+
+Module : Vulnerabilities
+
+Mode : Passif
+
+Action : PASS
+
+Kibana / Nginx
+
+Même IP, même URL, même fenêtre temporelle.
+
+HTTP 200
+
+Investigation nécessaireLa requête a atteint le serveur et celui-ci a répondu. Il faut encore déterminer si le contenu sensible a réellement été accessible et si l'accès était légitime.
+
+Dans le cas inverse, si AppWall bloque la requête et qu'aucune trace correspondante n'existe dans les logs Nginx, tu disposes d'éléments concordants en faveur d'un blocage avant le backend. Vérifie toutefois la couverture des logs et les éventuels décalages horaires.
+
+6. Sixième étape : rechercher les événements associés et les récidives
+
+Une bonne analyse ne s'arrête pas à l'IP de l'incident.
+
+Dans QRadar, effectue plusieurs recherches complémentaires :
+
+Recherche | Objectif
+Même IP source | Identifier toutes les tentatives
+Même WebApp | Identifier les autres attaques contre l'application
+Même AttackName | Regrouper les attaques similaires
+Même Rule ID | Identifier les répétitions d'une même règle
+Même URL | Vérifier les tentatives répétées sur une ressource
+Même User-Agent | Identifier un comportement automatisé éventuel
+Même IP + autres applications | Déterminer si plusieurs applications sont ciblées
+
+Je te conseille de commencer par une période de 24 heures, puis de remonter à 7 jours si nécessaire.
+
+Les 4 situations à distinguer
+
+Situation 1 : attaque bloquée
+
+Blocage confirmé
+
+AppWall bloque la requête, et les éléments de corrélation confirment l'absence de passage vers le backend.
+
+Situation 2 : attaque détectée, non bloquée
+
+Risque à traiter
+
+AppWall détecte l'attaque, mais la requête passe. Il faut analyser le backend et corriger la protection.
+
+Situation 3 : faux positif
+
+Validation requise
+
+L'événement correspond à une requête légitime identifiée comme suspecte. Il faut obtenir une validation métier et technique avant toute exception.
+
+Situation 4 : attaque répétitive
+
+Récidive
+
+Plusieurs événements provenant d'une même source ou visant la même application. Il faut rechercher une cause commune et évaluer une correction durable.
+
+7. Septième étape : déterminer la correction à appliquer
+
+C'est ici que tu passes de l'analyse à la résolution.
+
+Selon le résultat, les actions ne sont pas les mêmes.
+
+Constat | Action recommandée
+Module en passif | Étudier le passage en actif
+Module désactivé | Étudier son activation
+Refinement trop permissif | Corriger l'exception après validation
+Faux positif | Créer un Refinement ciblé
+Attaque réelle non bloquée | Corriger la politique de sécurité
+Vulnérabilité backend | Corriger l'application ou le serveur
+IP malveillante récurrente | Étudier un blocage IP ou une mesure de limitation
+Attaque sur plusieurs WebApps | Vérifier la politique de protection globale
+
+Attention : bloquer une IP n'est pas toujours une bonne solution. Une IP peut être partagée, dynamique ou appartenir à un proxy légitime. Privilégie une correction adaptée au comportement détecté.
+
+Après chaque modification :
+
+1. Vérifier la configuration.
+2. Effectuer un test fonctionnel.
+3. Effectuer un test de sécurité.
+4. Vérifier le résultat dans AppWall.
+5. Contrôler les événements QRadar.
+6. Contrôler les logs Kibana.
+
+8. Huitième étape : documenter et résoudre l'incident dans SOAR
+
+Avant de clôturer l'incident, tu dois être capable de justifier ta décision.
+
+Voici les informations que je te recommande de renseigner dans ton compte rendu.
+
+Champ de résolution | Contenu attendu
+Type d'attaque | AttackName
+IP source | Adresse IP analysée
+Application ciblée | WebAppName
+Module concerné | Vulnerabilities, Database, etc.
+Rule ID | Identifiant de la règle
+Action AppWall | Bloqué ou non bloqué
+Mode du module | Actif ou passif
+Analyse QRadar | Nombre et nature des événements
+Analyse Kibana | Présence ou absence de traces backend
+Impact | Aucun impact démontré, accès possible, impact confirmé, etc.
+Cause racine | Pourquoi l'événement s'est produit
+Action corrective | Mesure réellement appliquée
+Vérification | Résultat des tests
+Conclusion | Motif de résolution
+
+Ne confonds pas les statuts de traitement SOAR avec les décisions de sécurité d'AppWall.
+
+Un incident peut être résolu administrativement alors que la correction technique reste à effectuer. Dans ce cas, il faut créer ou maintenir une action de suivi.
+
+9. Ma checklist opérationnelle pour chaque incident WAF
+
+Voici la checklist que je te recommande d'utiliser systématiquement pour tes 300 incidents QRadar SOAR.
+
+Contrôle de traitement WAF
+
+0/20
+
+[ ]Identifier l'ID de l'incident et l'Offense ID QRadar
+
+[ ]Identifier l'IP source et l'IP destination
+
+[ ]Identifier AttackName et WebAppName
+
+[ ]Identifier le module AppWall concerné
+
+[ ]Identifier Rule ID et signature
+
+[ ]Vérifier le mode actif ou passif du module
+
+[ ]Vérifier les Refinements et exceptions
+
+[ ]Rechercher l'IP source dans Log Activity
+
+[ ]Examiner les événements associés à l'offense
+
+[ ]Examiner le payload brut
+
+[ ]Vérifier la chronologie et les récidives
+
+[ ]Rechercher la même IP sur les autres WebApps
+
+[ ]Vérifier les logs Nginx dans Kibana
+
+[ ]Corréler URI, méthode HTTP, IP et horodatage
+
+[ ]Déterminer si le backend a reçu la requête
+
+[ ]Déterminer si l'attaque a réellement abouti
+
+[ ]Identifier la cause racine
+
+[ ]Définir et appliquer la correction validée
+
+[ ]Effectuer les tests après correction
+
+[ ]Documenter les preuves et résoudre l'incident
+
+Réinitialiser
+
+10. L'ordre de travail que je te conseille pour tes 300 incidents
+
+Ne traite pas les 300 incidents un par un dans le désordre.
+
+Commence par les classer dans SOAR par :
+
+1. AttackName.
+2. WebAppName.
+3. Module AppWall.
+4. Action : bloqué / non bloqué.
+5. Mode : actif / passif.
+
+Puis traite en priorité :
+
+- Les attaques détectées mais non bloquées.
+- Les modules en passif.
+- Les attaques répétitives.
+- Les événements présentant un indice d'accès au backend.
+- Les faux positifs, après validation.
+
+Les événements bloqués et correctement vérifiés peuvent être traités dans un second temps, en conservant les preuves.
+
+11. Les documentations IBM utiles
+
+- IBM – Investigating threats in QRadar (https://www.ibm.com/docs/en/qsip/7.5.0?topic=app-investigating-threats-in-qradar&utm_source=chatgpt.com) : investigation complète des offenses et événements.
+- IBM – Viewing event details (https://www.ibm.com/docs/en/qradar-on-cloud?topic=monitoring-viewing-event-details&utm_source=chatgpt.com) : détails des événements et indicateurs.
+- IBM – Requêtes AQL (https://www.ibm.com/docs/en/qradar-on-cloud?topic=workflow-querying-event-flow-data-find-specific-offenses&utm_source=chatgpt.com) : recherches avancées.
+- IBM – Events FAQ (https://www.ibm.com/docs/en/qradar-on-cloud?topic=problems-events-faq&utm_source=chatgpt.com) : compréhension des événements et horodatages.
+
+12. Ce que je te propose pour améliorer ton exploitation WAF/SOC
+
+Je pense qu'il faut maintenant aller plus loin que la simple résolution des tickets.
+
+L'objectif serait de construire une méthode d'investigation standardisée pour que chaque analyste puisse traiter un incident AppWall de la même manière.
+
+Une question importante pour adapter la suite à ton environnement :
+
+Dans ton QRadar SOAR, les incidents sont-ils alimentés directement par les événements AppWall, ou sont-ils créés à partir des offenses QRadar SIEM qui regroupent plusieurs événements ?
+
+Cette distinction est importante pour construire la bonne méthode de corrélation et éviter de clôturer un incident sans avoir analysé tous les événements associés.
+
+Si vous le souhaitez, je peux :
+
+- Exemple concret de classement et priorisation
+- Application de la checklist opérationnelle
