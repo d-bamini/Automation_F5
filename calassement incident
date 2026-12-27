@@ -1,0 +1,231 @@
+Pour bien traiter tes 300 incidents QRadar SOAR liés à Radware AppWall, je te conseille de mettre en place un classement à deux dimensions :
+
+1. Le type d'attaque : pour regrouper les incidents qui présentent le même comportement.
+2. L'application WebApp : pour identifier les applications les plus exposées et les incidents qui les concernent.
+
+L'objectif est de passer de 300 incidents dispersés à quelques groupes homogènes, faciles à analyser, à corriger et à suivre.
+
+1. La méthode de regroupement recommandée
+
+Je te propose cette structure :
+
+300 incidents QRadar SOAR
+
+Axe 1
+
+Type d'attaque
+
+AttackName
+
+Axe 2
+
+Application
+
+WebAppName
+
+Groupes homogènes
+
+Exemple : XSS sur application A, XSS sur application B, Brute Force sur application A, etc.
+
+Règle importante : ne regroupe pas uniquement par adresse IP. Une même IP peut effectuer plusieurs types d'attaques sur plusieurs applications.
+
+2. Les familles d'incidents AppWall à créer
+
+Voici le classement que je te recommande.
+
+Famille | AttackName à rechercher
+Injection | SQL Injection, Command Injection
+XSS | Cross-Site Scripting
+Brute Force | BruteForce
+Accès non autorisé | URL Access Violation
+Fichiers suspects | Predictable Resource Location
+Mauvaise configuration | Server Misconfiguration
+Validation des entrées | Input Validation Violation
+CSRF | Cross-Site Request Forgery
+Accès répertoires | Folder Access Violation
+Autres | Unknown Radware AppWall Security Event
+
+Attention : ce sont des familles de classement. Il faut conserver l'AttackName original pour ne pas perdre la précision de l'analyse.
+
+3. Comment faire concrètement dans QRadar SOAR
+
+Je te conseille de procéder dans cet ordre.
+
+Étape 1 — Préparer la liste des incidents
+
+Dans QRadar SOAR :
+
+1. Ouvre Incidents.
+2. Sélectionne la vue Tous les incidents ouverts.
+3. Affiche les colonnes utiles avec la personnalisation des colonnes.
+4. Conserve au minimum les champs suivants :
+
+Champ | Utilité
+ID incident | Identifier l'incident
+Nom | Identifier l'événement
+Application WebApp | Identifier l'application
+AttackName | Identifier l'attaque
+Adresse IP source | Identifier l'émetteur
+Gravité | Prioriser
+Crédibilité | Évaluer la confiance
+Date de création | Identifier les répétitions
+Statut | Suivre le traitement
+
+Si AttackName ou WebAppName n'apparaît pas dans les filtres, il faut vérifier leur présence dans les données de l'incident et leur correspondance avec les champs SOAR. IBM permet de créer des champs personnalisés et de mapper les données QRadar vers les champs SOAR.
+
+IBM
+
++1
+
+Étape 2 — Faire le premier regroupement par AttackName
+
+Commence par sélectionner une seule famille d'attaques.
+
+Exemple : BruteForce.
+
+- Filtre AttackName = BruteForce.
+- Identifie toutes les applications concernées.
+- Note les IP sources.
+- Vérifie les événements bloqués et non bloqués.
+- Vérifie le module AppWall concerné et son mode de fonctionnement.
+
+Ensuite, recommence pour XSS, Input Validation Violation, URL Access Violation, etc.
+
+Étape 3 — Faire le deuxième regroupement par application
+
+Pour chaque famille, sépare les incidents par application.
+
+Exemple :
+
+Groupe | Type d'attaque | Application
+G01 | BruteForce | WebApp A
+G02 | BruteForce | WebApp B
+G03 | XSS | WebApp A
+G04 | XSS | WebApp C
+G05 | Input Validation Violation | WebApp A
+G06 | URL Access Violation | WebApp B
+
+Tu obtiens ainsi des groupes cohérents : même comportement d'attaque et même application cible.
+
+Étape 4 — Ajouter le statut de protection
+
+À l'intérieur de chaque groupe, fais une séparation supplémentaire :
+
+- Bloqué par AppWall.
+- Non bloqué par AppWall.
+- Module en mode passif.
+- Module actif, mais attaque non bloquée.
+- Faux positif ou événement à confirmer.
+
+C'est particulièrement important dans ton environnement, puisque certains modules AppWall sont en mode passif.
+
+Ne mélange surtout pas les incidents bloqués et non bloqués dans le même lot de remédiation.
+
+4. Faire le regroupement statistique dans QRadar SIEM
+
+C'est une étape essentielle : SOAR te permet de traiter les incidents, mais QRadar SIEM te permet de vérifier les volumes et les corrélations à partir des événements.
+
+Dans Log Activity → Recherche avancée, utilise cette requête AQL :
+
+sql
+
+SELECT
+  AW_AttackName,
+  AW_WebApp,
+  COUNT(*) AS Nombre_Evenements
+FROM events
+WHERE LOGSOURCETYPENAME(devicetype) = 'Radware AppWall'
+GROUP BY
+  AW_AttackName,
+  AW_WebApp
+ORDER BY Nombre_Evenements DESC
+LAST 7 DAYS
+
+Cette recherche permet d'obtenir :
+
+- Les types d'attaques les plus fréquents.
+- Les applications les plus ciblées.
+- Les couples AttackName / WebApp qui concentrent les événements.
+
+Tu peux ensuite comparer ces résultats avec les incidents SOAR. La recherche AQL et les recherches sauvegardées sont documentées par IBM.
+
+IBM
+
++1
+
+5. Organiser tes vues de travail dans SOAR
+
+Je te recommande de créer des vues ou recherches sauvegardées avec ces noms :
+
+Nom de la vue | Objectif
+WAF - Brute Force | Incidents de force brute
+WAF - XSS | Incidents XSS
+WAF - Injection | Injections
+WAF - URL Access | Accès URL suspects
+WAF - Applications sensibles | Regroupement par application
+WAF - Non bloqués | Incidents nécessitant une investigation
+WAF - Modules passifs | Incidents liés aux modules en passif
+WAF - Faux positifs | Incidents à qualifier
+
+Les filtres peuvent être enregistrés et réutilisés selon les possibilités de ta version de SOAR.
+
+QRadar SOAR Apps
+
++1
+
+6. Le tableau final de pilotage que je te conseille
+
+Pour suivre les 300 incidents, utilise cette structure :
+
+Application | AttackName | Nombre | Bloqués | Non bloqués | Priorité
+WebApp A | XSS | 35 | 20 | 15 | Haute
+WebApp A | BruteForce | 18 | 18 | 0 | Moyenne
+WebApp B | URL Access Violation | 42 | 10 | 32 | Haute
+WebApp C | Input Validation Violation | 25 | 0 | 25 | Haute
+
+Chiffres fictifs pour illustrer le classement.
+
+L'intérêt est de pouvoir répondre rapidement à trois questions :
+
+1. Quelle application reçoit le plus d'attaques ?
+2. Quel type d'attaque n'est pas correctement bloqué ?
+3. Quel module AppWall doit être examiné ou corrigé ?
+
+7. Mon conseil : dans quel ordre traiter les 300 incidents ?
+
+1. Premier lot : incidents non bloqués
+   Identifier les attaques qui atteignent potentiellement les applications.
+2. Deuxième lot : modules en mode passif
+   Examiner les règles et les signatures qui détectent sans bloquer.
+3. Troisième lot : attaques bloquées
+   Vérifier que les blocages sont légitimes et identifier les répétitions.
+4. Quatrième lot : faux positifs
+   Étudier les refinements et les exceptions nécessaires.
+5. Cinquième lot : incidents récurrents
+   Identifier les causes communes et proposer une correction durable.
+
+8. Une précision importante pour ton environnement
+
+Il ne faut pas confondre le regroupement visuel des incidents et leur fusion. Ne fusionne pas 20 incidents simplement parce qu'ils ont le même AttackName : ils peuvent avoir des IP sources, des URL, des règles et des conséquences différentes.
+
+Le mieux est de conserver les incidents individuels et de les classer dans des vues homogènes.
+
+Pour aller plus loin : je te propose de travailler sur ton véritable écran SOAR
+
+J'aimerais qu'on mette en place le classement directement dans ton interface française, sans supposer que les champs sont disponibles.
+
+Peux-tu me transmettre une capture de la page Incidents avec la fenêtre des filtres ouverte ?
+
+Je pourrai alors te montrer précisément :
+
+- Quels champs sélectionner pour AttackName.
+- Comment sélectionner WebAppName.
+- Comment combiner les deux critères.
+- Comment enregistrer les vues de classement pour traiter tes 300 incidents.
+
+L'objectif est d'obtenir une méthode reproductible pour ton exploitation quotidienne du WAF AppWall.
+
+Si vous le souhaitez, je peux :
+
+- Expliquer comment créer et enregistrer les vues dans SOAR
+- Suggérer une méthode pour analyser les faux positifs
