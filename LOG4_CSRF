@@ -1,0 +1,36 @@
+ircuits Components added a note to the Incident 11/06/2026 15:34
+MISP: L'artefact '158.156.163.25' n'est associé à aucun attribut.
+System User
+added a note to the Incident 11/06/2026 15:34
+
+      
+      Alerte automatique concernant une détection WAF:
+      Start Time:                                 Nov 6, 2026 3:33:55 PM CET
+      Source IP:                                  158.156.163.25
+      Event Subject:                              Possible CSRF attack detected in POST
+      Method:                                     POST
+      URI:                                        /scpc/wfs
+      AttackName:                                 Cross Site Request Forgery
+      AttackRisk:                                 3
+      Referer:                                    https://www.cadastre.gouv.fr/scpc/afficherCarteParcelle.do?CSRF
+      Payload:                                    <13>Nov  6 15:33:54 OLF6 appwall	2.1	date="11/06/2026 14:33:53 +00"	milli.1=866	et=Security	sev=critical	subj="Possible CSRF attack detected in POST"	evtid=303972952-1344340259	hostname=ulp-ng_65_BC_0D_va	hostip=172.19.53.80	module="CSRF Module"	devtype="Stand Alone Gateway"	cmip=172.19.53.80	act=1	dir=1	attackrisk=3	engineversion=7.6.25.0	webappname=WAF_SCPC2	tunnel=WAF_SCPC2	proto=HTTPS	SVC=TCP	method=POST	directory=/scpc/	uri=/scpc/wfs	msg="Illegal HTTP Referer header value was detected in an HTTP POST request, which might indicate a possible Cross Site Request Forgery (CSRF) attack was performed.\n\r\nDescription:\r\nHost: Host header is missing\nReferer: https://www.cadastre.gouv.fr/scpc/afficherCarteParcelle.do?CSRF_TOKEN=UJUZ-R8YB-YY2R-I6W3-5TSF-7AQI-TP0U-N9R8&p=JA0210000A0025&f\n\r\nSuggestion: Revise CSRF settings if needed\r\nError Number: -205\r\n\nAuthenticated as Public\n"	sip=158.156.163.25	extip=158.156.163.25	sport=36483	dip=192.168.186.31	dport=443	dhost=www.cadastre.gouv.fr	policy=3.33	protection=1	useraction="Web Application or AppWall User"	attackname="Cross Site Request Forgery"	threatcategory="Cross Site Request Forgery"	referer=https://www.cadastre.gouv.fr/scpc/afficherCarteParcelle.do?CSRF	user=public	role=public	severity.1=4	vhost.1="<Any Host>"	apath.1=/scpc/wfs	tmodule.1="CSRF Module"	refinecrc.1=1453007885	refine.1="<![CDATA[<CSRFRefinement><SourceHost>*</SourceHost><Link></Link><FullSourceHost>Host header is missing</FullSourceHost><WebServer>alteon</WebServer><TrustedHost>www.cadastre.gouv.fr</TrustedHost><ExcludedUri>/scpc/wfs</ExcludedUri></CSRFRefinement>]]>"	lip.1=127.0.0.1	lport.1=80	req="POST /scpc/wfs HTTP/1.1\r\nConnection: keep-alive\r\nHost: www.cadastre.gouv.fr\r\nsec-ch-ua-platform: \'Windows\'\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36\r\nsec-ch-ua: \'Not:A-Brand\';v=\'8\', \'Chromium\';v=\'156\', \'Google Chrome\';v=\'156\'\r\nContent-type: application/xml\r\nsec-ch-ua-mobile: ?0\r\nAccept: */*\r\nOrigin: https://www.cadastre.gouv.fr\r\nSec-Fetch-Site: same-origin\r\nSec-Fetch-Mode: cors\r\nSec-Fetch-Dest: empty\r\nReferer: https://www.cadastre.gouv.fr/scpc/afficherCarteParcelle.do?CSRF_TOKEN=UJUZ-R8YB-YY2R-I6W3-5TSF-7AQI-TP0U-N9R8&p=JA0210000A0025&f=JA0210000A01&dontSaveLastForward&keepVolatileSession=\r\nAccept-Encoding: gzip, br, zstd\r\nAccept-Language: fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7\r\nContent-Length: 936\r\nCookie: JSESSIONID=4E764B050D69BAE077866CC3D8649368.scppusa101-07\r\nX-IMForwards: 20\r\n\r\n"      
+      
+    
+ircuits Components added a note to the Incident 11/06/2026 15:34
+MISP: L'artefact '158.156.163.25' n'est associé à aucun attribut.
+System User
+added a note to the Incident 11/06/2026 15:34
+
+      
+      Alerte automatique concernant une détection WAF:
+      Start Time:                                 Nov 6, 2026 3:33:55 PM CET
+      Source IP:                                  158.156.163.25
+      Event Subject:                              Possible CSRF attack detected in POST
+      Method:                                     POST
+      URI:                                        /scpc/wfs
+      AttackName:                                 Cross Site Request Forgery
+      AttackRisk:                                 3
+      Referer:                                    https://www.cadastre.gouv.fr/scpc/afficherCarteParcelle.do?CSRF
+      Payload:                                    <13>Nov  6 15:33:54 OLF6 appwall	2.1	date="11/06/2026 14:33:53 +00"	milli.1=866	et=Security	sev=critical	subj="Possible CSRF attack detected in POST"	evtid=303972952-1344340259	hostname=ulp-ng_65_BC_0D_va	hostip=172.19.53.80	module="CSRF Module"	devtype="Stand Alone Gateway"	cmip=172.19.53.80	act=1	dir=1	attackrisk=3	engineversion=7.6.25.0	webappname=WAF_SCPC2	tunnel=WAF_SCPC2	proto=HTTPS	SVC=TCP	method=POST	directory=/scpc/	uri=/scpc/wfs	msg="Illegal HTTP Referer header value was detected in an HTTP POST request, which might indicate a possible Cross Site Request Forgery (CSRF) attack was performed.\n\r\nDescription:\r\nHost: Host header is missing\nReferer: https://www.cadastre.gouv.fr/scpc/afficherCarteParcelle.do?CSRF_TOKEN=UJUZ-R8YB-YY2R-I6W3-5TSF-7AQI-TP0U-N9R8&p=JA0210000A0025&f\n\r\nSuggestion: Revise CSRF settings if needed\r\nError Number: -205\r\n\nAuthenticated as Public\n"	sip=158.156.163.25	extip=158.156.163.25	sport=36483	dip=192.168.186.31	dport=443	dhost=www.cadastre.gouv.fr	policy=3.33	protection=1	useraction="Web Application or AppWall User"	attackname="Cross Site Request Forgery"	threatcategory="Cross Site Request Forgery"	referer=https://www.cadastre.gouv.fr/scpc/afficherCarteParcelle.do?CSRF	user=public	role=public	severity.1=4	vhost.1="<Any Host>"	apath.1=/scpc/wfs	tmodule.1="CSRF Module"	refinecrc.1=1453007885	refine.1="<![CDATA[<CSRFRefinement><SourceHost>*</SourceHost><Link></Link><FullSourceHost>Host header is missing</FullSourceHost><WebServer>alteon</WebServer><TrustedHost>www.cadastre.gouv.fr</TrustedHost><ExcludedUri>/scpc/wfs</ExcludedUri></CSRFRefinement>]]>"	lip.1=127.0.0.1	lport.1=80	req="POST /scpc/wfs HTTP/1.1\r\nConnection: keep-alive\r\nHost: www.cadastre.gouv.fr\r\nsec-ch-ua-platform: \'Windows\'\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36\r\nsec-ch-ua: \'Not:A-Brand\';v=\'8\', \'Chromium\';v=\'156\', \'Google Chrome\';v=\'156\'\r\nContent-type: application/xml\r\nsec-ch-ua-mobile: ?0\r\nAccept: */*\r\nOrigin: https://www.cadastre.gouv.fr\r\nSec-Fetch-Site: same-origin\r\nSec-Fetch-Mode: cors\r\nSec-Fetch-Dest: empty\r\nReferer: https://www.cadastre.gouv.fr/scpc/afficherCarteParcelle.do?CSRF_TOKEN=UJUZ-R8YB-YY2R-I6W3-5TSF-7AQI-TP0U-N9R8&p=JA0210000A0025&f=JA0210000A01&dontSaveLastForward&keepVolatileSession=\r\nAccept-Encoding: gzip, br, zstd\r\nAccept-Language: fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7\r\nContent-Length: 936\r\nCookie: JSESSIONID=4E764B050D69BAE077866CC3D8649368.scppusa101-07\r\nX-IMForwards: 20\r\n\r\n"      
+      
+    
