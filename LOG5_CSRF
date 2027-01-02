@@ -1,0 +1,18 @@
+Circuits Components added a note to the Incident 12/16/2026 11:22
+MISP: L'artefact '35.181.122.155' n'est associé à aucun attribut.
+System User
+added a note to the Incident 12/16/2026 11:22
+
+      
+      Alerte automatique concernant une détection WAF:
+      Start Time:                                 Dec 16, 2026, 11:21:58 AM CET
+      Source IP:                                  35.181.122.155
+      Event Subject:                              Possible CSRF attack detected in POST
+      Method:                                     POST
+      URI:                                        /scpc/clientCarto/boites/tool_avances_impressions_plansituation_impression.do
+      AttackName:                                 Cross Site Request Forgery
+      AttackRisk:                                 3
+      Referer:                                    https://formalities-proxy.preventimmo.prod/scpc/afficherCartePa
+      Payload:                                    <13>Dec 16 11:21:58 OLF6 appwall	2.1	date="12/16/2026 10:21:57 +00"	milli.1=769	et=Security	sev=critical	subj="Possible CSRF attack detected in POST"	evtid=1944379885-1356611315	hostname=ulp-ng_65_BC_0D_va	hostip=172.19.53.80	module="CSRF Module"	devtype="Stand Alone Gateway"	cmip=172.19.53.80	act=1	dir=1	attackrisk=3	engineversion=7.6.25.0	webappname=WAF_SCPC2	tunnel=WAF_SCPC2	proto=HTTPS	SVC=TCP	method=POST	directory=/scpc/clientCarto/boites/	uri=/scpc/clientCarto/boites/tool_avances_impressions_plansituation_impression.do	msg="Illegal HTTP Referer header value was detected in an HTTP POST request, which might indicate a possible Cross Site Request Forgery (CSRF) attack was performed.\n\r\nDescription:\r\nHost: www.cadastre.gouv.fr\nReferer: https://formalities-proxy.preventimmo.prod/scpc/afficherCarteParcelle.do?CSRF_TOKEN=0VAP-L2YC-1XM5-E1PU-3F1A-4H10-LGU4-J9RX&p=B0\n\r\nSuggestion: Revise CSRF settings if needed\r\nError Number: -205\r\n\nAuthenticated as Public\n"	sip=35.181.122.155	extip=35.181.122.155	sport=40404	dip=192.168.186.31	dport=443	dhost=www.cadastre.gouv.fr	policy=3.33	protection=1	useraction="Web Application or AppWall User"	attackname="Cross Site Request Forgery"	threatcategory="Cross Site Request Forgery"	referer=https://formalities-proxy.preventimmo.prod/scpc/afficherCartePa	user=public	role=public	severity.1=4	vhost.1="<Any Host>"	apath.1=/scpc/clientCarto/boites/tool_avances_impressions_plansituation_impression.do	tmodule.1="CSRF Module"	refinecrc.1=3612028007	refine.1=<![CDATA[<CSRFRefinement><SourceHost>www.cadastre.gouv.fr</SourceHost><Link></Link><FullSourceHost>www.cadastre.gouv.fr</FullSourceHost><WebServer>alteon</WebServer><TrustedHost>formalities-proxy.preventimmo.prod</TrustedHost><ExcludedUri>/scpc/clientcarto/boites/tool_avances_impressions_plansituation_impression.do</ExcludedUri></CSRFRefinement>]]>	lip.1=127.0.0.1	lport.1=80	req="POST /scpc/clientCarto/boites/tool_avances_impressions_plansituation_impression.do HTTP/1.1\r\nHost: www.cadastre.gouv.fr\r\nContent-Length: 58\r\nsec-ch-ua-platform: \'Windows\'\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/113.0\r\nsec-ch-ua: \'HeadlessChrome\';v=\'149\', \'Chromium\';v=\'149\', \'Not)A;Brand\';v=\'24\'\r\nContent-type: application/xml\r\nsec-ch-ua-mobile: ?0\r\nAccept-Language: fr-FR\r\nAccept: */*\r\nSec-Fetch-Site: same-origin\r\nSec-Fetch-Mode: cors\r\nSec-Fetch-Dest: empty\r\nReferer: https://formalities-proxy.preventimmo.prod/scpc/afficherCarteParcelle.do?CSRF_TOKEN=0VAP-L2YC-1XM5-E1PU-3F1A-4H10-LGU4-J9RX&p=B0483000ZB0035&f=B0483000ZB01&dontSaveLastForward&keepVolatileSession=\r\nCookie: JSESSIONID=7B80CFACC80A9EAA0651DC20E5C22BAF.scppusa102-03\r\n\r\n"      
+      
+    
