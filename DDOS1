@@ -1,0 +1,36 @@
+Circuits Components added a note to the Incident 12/17/2026 22:11
+MISP: L'Attribut 145.242.11.213 dans l'Event 220069 a été ajouté dans la table 'MISP'.
+Circuits Components added a note to the Incident 12/17/2026 22:11
+MISP: L'artefact '89.92.210.179' n'est associé à aucun attribut.
+Circuits Components added a note to the Incident 12/17/2026 22:11
+Résultat de la recherche QRadar
+
+    Rule Name: None
+
+    Source IP: 89.92.210.179
+    Source Port: 20010
+    Destination IP: 145.242.11.213
+    Destination Port: 443
+
+    QID: 103500049
+    Log Source ID: 5355
+    Log Source Name: WAF_VISIO @ OLF6
+
+    Starttime: 1797541688828
+    Device Name: RHN-5ced8c66d532_85_1E_0D_va
+    Tunnel: WAF_DAC_PART_FI
+    Webappname: "Web Applications - All"
+    Attackname: High Resource Utilization
+    Module: Activity Tracking Module
+    Event Subject: Anti DDoS Threshold Exceeded
+    Http Request: GET /oauth2/out.wav
+    Referer: https://cfspart-idp.impots.gouv.fr/oauth2/authorize?client_id=5
+    User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0
+    Mode: 2
+    Attackrisk: 3
+
+
+Payload:
+<13>Dec 17 22:07:53 OLF6 appwall	2.1	date="12/17/2026 21:07:51 +00"	milli.1=999	et=Security	sev=critical	subj="Anti DDoS Threshold Exceeded"	evtid=1083877765-1693549877	suppressedCount=0	hostname=RHN-5ced8c66d532_85_1E_0D_va	hostip=172.19.53.100	module="Activity Tracking Module"	devtype="Stand Alone Gateway"	cmip=172.19.53.100	act=2	dir=1	attackrisk=3	engineversion=7.6.33.10	webappname="Web Applications - All"	tunnel=WAF_DAC_PART_FI	proto=HTTPS	SVC=TCP	method=GET	directory=/oauth2/	uri=/oauth2/out.wav	msg="Anti-DDoS Protection Threshold Exceeded\nSource ID: 89.92.210.179\nTPS: 45\nConfigured protection TPS: 45\n\nHost: cfspart-idp.impots.gouv.fr\nRevise anti-DDoS settings if needed\nAuthenticated as Public\n"	sip=89.92.210.179	extip=89.92.210.179	sport=20010	dip=145.242.11.213	dport=443	dhost=cfspart-idp.impots.gouv.fr	policy=3.33	protection=2	useraction="Web Application or AppWall User"	attackname="High Resource Utilization"	threatcategory=DoS	referer=https://cfspart-idp.impots.gouv.fr/oauth2/authorize?client_id=5	user=public	role=public	severity.1=4	vhost.1=cfspart-idp.impots.gouv.fr	apath.1=/oauth2/out.wav	tmodule.1="Activity Tracking Module"	refinecrc.1=1630985034	refine.1=<![CDATA[<ActivityTrackingRef><Protection>anti-DDoS</Protection><Host>cfspart-idp.impots.gouv.fr</Host><Source>89.92.210.179</Source><SourceType>IP</SourceType><ThresholdType>0</ThresholdType><Transactions>45</Transactions></ActivityTrackingRef>]]>	lip.1=127.0.0.1	lport.1=80	req="GET /oauth2/out.wav HTTP/1.1\r\nHost: cfspart-idp.impots.gouv.fr\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0\r\nAccept: audio/webm,audio/ogg,audio/wav,audio/*;q=0.9,application/ogg;q=0.7,video/*;q=0.6,*/*;q=0.5\r\nAccept-Language: fr,fr-FR;q=0.9,en-US;q=0.8,en;q=0.7\r\nRange: bytes=0-\r\nDNT: 1\r\nSec-GPC: 1\r\nConnection: keep-alive\r\nReferer: https://cfspart-idp.impots.gouv.fr/oauth2/authorize?client_id=533a67be14e15debf971c68e88ee8481&scope=openid%20profile%20email%20birth&response_type=code&redirect_uri=https%3A%2F%2Foidc.franceconnect.gouv.fr%2Fapi%2Fv2%2Foidc-callback&acr_values=eidas1&nonce=dc5377b6c6e124b455cf07ba4852c6a0e917da87c740016662ac4e0712c339c8&state=60f6fd4177ab950c3de2569929fdfc2e6e5c50d20ccb191bc0df009c78798433&prompt=login\r\nCookie: ctxcfs=f0f026c0e43120bb949f3a98ca29458cf4d34d795f149f1e2292692985e6746f; fidgfippartpdata=%7B%22issuerTs%22%3A1797541672%2C%22keepPdata%22%3A%5B%22issuerRequestoauth2%22%2C%22issuerRequestoauth2Path%22%5D%2C%22issuerRequestoauth2Path%22%3A%5B%22authorize%22%5D%2C%22_url%22%3A%22aHR0cHM6Ly9jZnNwYXJ0LWlkcC5pbXBvdHMuZ291di5mci9vYXV0aDI%3D%22%2C%22issuerRequestoauth2%22%3A%22361708587bb5b12c7931c51282e2a2cc2e70ed6095ff1c947a4a3cd897be9ceb%22%7D; __uzma=89c70d85-a330-19ce-b88f-56b7200baf4a; __uzmb=1797541671; __uzmc=962321017425; __uzmd=1797541671; __uzme=8783; SL_ClassKey=0.1.1\r\nSec-Fetch-Dest: audio\r\nSec-Fetch-Mode: no-cors\r\nSec-Fetch-Site: same-origin\r\nAccept-Encoding: identity\r\nPriority: u=4\r\n\r\n"
+Circuits Components added a note to the Incident 12/17/2026 22:11
+Début de l'offense: 17/Dec/26 22:07:51.
