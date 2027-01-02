@@ -1,0 +1,39 @@
+Circuits Components added a note to the Incident 11/23/2026 14:00
+MISP: L'artefact '72.9.168.7' n'est associé à aucun attribut.
+Circuits Components added a note to the Incident 11/23/2026 14:00
+MISP: L'Attribut 192.168.186.35 dans l'Event 220069 a été ajouté dans la table 'MISP'.
+Circuits Components added a note to the Incident 11/23/2026 13:59
+Résultat de la recherche QRadar
+
+    Rule Name: None
+
+    Source IP: 72.9.168.7
+    Source Port: 34177
+    Destination IP: 192.168.186.35
+    Destination Port: 443
+
+    QID: 103500049
+    Log Source ID: 5355
+    Log Source Name: WAF_VISIO @ OLF6
+
+    Starttime: 1795411386722
+    Device Name: ulp-ng_65_BC_0D_va
+    Tunnel: WAF_DAC_PRO_FS
+    Webappname: "Web Applications - All"
+    Attackname: High Resource Utilization
+    Module: Activity Tracking Module
+    Event Subject: Anti DDoS Threshold Exceeded
+    Http Request: GET /mire/assets/images/messagerie.svg
+    Referer: https://cfspro.impots.gouv.fr/mire/accueil.do
+    User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+    Mode: 1
+    Attackrisk: 3
+
+
+Payload:
+<13>Nov 23 06:23:06 OLF6 appwall	2.1	date="11/23/2026 05:23:06 +00"	milli.1=999	et=Security	sev=critical	subj="Anti DDoS Threshold Exceeded"	evtid=829763782-1350445038	hostname=ulp-ng_65_BC_0D_va	hostip=172.19.53.80	module="Activity Tracking Module"	devtype="Stand Alone Gateway"	cmip=172.19.53.80	act=1	dir=1	attackrisk=3	engineversion=7.6.25.0	webappname="Web Applications - All"	tunnel=WAF_DAC_PRO_FS	proto=HTTPS	SVC=TCP	method=GET	directory=/mire/assets/images/	uri=/mire/assets/images/messagerie.svg	msg="Anti-DDoS Protection Threshold Exceeded\nSource ID: 72.9.168.7\nTPS: 45\nConfigured protection TPS: 45\n\nHost: cfspro.impots.gouv.fr\nRevise anti-DDoS settings if needed\nAuthenticated as Public\n"	sip=72.9.168.7	extip=72.9.168.7	sport=34177	dip=192.168.186.35	dport=443	dhost=cfspro.impots.gouv.fr	policy=3.33	protection=1	useraction="Web Application or AppWall User"	attackname="High Resource Utilization"	threatcategory=DoS	referer=https://cfspro.impots.gouv.fr/mire/accueil.do	user=public	role=public	severity.1=4	vhost.1=cfspro.impots.gouv.fr	apath.1=/mire/assets/images/messagerie.svg	tmodule.1="Activity Tracking Module"	refinecrc.1=4246462481	refine.1=<![CDATA[<ActivityTrackingRef><Protection>anti-DDoS</Protection><Host>cfspro.impots.gouv.fr</Host><Source>72.9.168.7</Source><SourceType>IP</SourceType><ThresholdType>0</ThresholdType><Transactions>45</Transactions></ActivityTrackingRef>]]>	lip.1=127.0.0.1	lport.1=80	req="GET /mire/assets/images/messagerie.svg HTTP/1.1\r\nHost: cfspro.impots.gouv.fr\r\nConnection: keep-alive\r\nPragma: no-cache\r\nCache-Control: no-cache\r\nsec-ch-ua-platform: \'Windows\'\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36\r\nsec-ch-ua: \' Not A;Brand\';v=\'99\', \'Chromium\';v=\'156\', \'Google Chrome\';v=\'156\'\r\nAccept-Language: fr-FR\r\nsec-ch-ua-mobile: ?0\r\nAccept: image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8\r\nSec-Fetch-Site: same-origin\r\nSec-Fetch-Mode: same-origin\r\nSec-Fetch-Dest: image\r\nReferer: https://cfspro.impots.gouv.fr/mire/accueil.do\r\nAccept-Encoding: gzip, deflate, br, zstd\r\nCookie: JSESSIONID=9D875C98A48D7AD8A04078315626B122; lemonldapCFSPro=b925deee82cfb4f46d79e71740d5e696285f1606b3ad297d8812ccd38c7cc486; mireRDV=\'\'; mireRdvV2=\'\'; ad3u001=ad2pusa112; ad3u004=ad2pusa131; _pk_ses.1.cb09=1; ect-mapi=BHrXShy2qMDQJjc1v403EQ$$; _pk_id.1.cb09=ce73c1133a64846f.1795411175.1.1795411384.1795411175.; mirp=s106|awPNv; mireV2=\'siren=932422744&itip=100395869117&nic=&ocfi=&type_impot=MESSAGERIE&type_impot_groupe=&accise=&id_loc_produit=\'; mireV3=\'T1uzOyyQo_XAlO655HDLdGBNbnXoIeQEvNLQNHXoHzHZcfioS4C-o4lUy9Fs_RQIw4uLk4hqW1LJiT_BMrdyouljj8M4rkoRmCgUhztKF4hb6RlNSfxNJMc2MXwxpCNjvGFMNQwfMjp8CQDBHt2ZQQ\'\r\n\r\n"
+Circuits Components added a note to the Incident 11/23/2026 13:59
+Début de l'offense: 23/Nov/26 06:23:06.
+  
+En pièces-jointes, on était rajouté les logs Qradar sur l'interval +/- 10 min autour du début de l'offense (échantillon limitée aux 5 000 premiers événements):
+- de la source IP 72.9.168.7 entre 06:13:06 et 06:33:06.
