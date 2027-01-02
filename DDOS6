@@ -1,0 +1,34 @@
+Circuits Components added a note to the Incident 11/23/2026 14:11
+MISP: L'artefact '80.15.164.98' n'est associé à aucun attribut.
+Circuits Components added a note to the Incident 11/23/2026 14:11
+MISP: L'Attribut 192.168.186.35 dans l'Event 220069 a été ajouté dans la table 'MISP'.
+Circuits Components added a note to the Incident 11/23/2026 14:11
+Résultat de la recherche QRadar
+
+    Rule Name: None
+
+    Source IP: 80.15.164.98
+    Source Port: 56044
+    Destination IP: 192.168.186.35
+    Destination Port: 443
+
+    QID: 103500049
+    Log Source ID: 5355
+    Log Source Name: WAF_VISIO @ OLF6
+
+    Starttime: 1795421659370
+    Device Name: ulp-ng_65_BC_0D_va
+    Tunnel: WAF_DAC_PRO_FS
+    Webappname: "Web Applications - All"
+    Attackname: High Resource Utilization
+    Module: Activity Tracking Module
+    Event Subject: Anti DDoS Threshold Exceeded
+    Http Request: GET /mire/assets/images/messagerie.svg
+    Referer: https://cfspro.impots.gouv.fr/mire/accueil.do
+    User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36
+    Mode: 1
+    Attackrisk: 3
+
+
+Payload:
+<13>Nov 23 09:14:19 OLF6 appwall	2.1	date="11/23/2026 08:14:19 +00"	milli.1=916	et=Security	sev=critical	subj="Anti DDoS Threshold Exceeded"	evtid=1752079018-1350507111	hostname=ulp-ng_65_BC_0D_va	hostip=172.19.53.80	module="Activity Tracking Module"	devtype="Stand Alone Gateway"	cmip=172.19.53.80	act=1	dir=1	attackrisk=3	engineversion=7.6.25.0	webappname="Web Applications - All"	tunnel=WAF_DAC_PRO_FS	proto=HTTPS	SVC=TCP	method=GET	directory=/mire/assets/images/	uri=/mire/assets/images/messagerie.svg	msg="Anti-DDoS Protection Threshold Exceeded\nSource ID: 80.15.164.98\nTPS: 45\nConfigured protection TPS: 45\n\nHost: cfspro.impots.gouv.fr\nRevise anti-DDoS settings if needed\nAuthenticated as Public\n"	sip=80.15.164.98	extip=80.15.164.98	sport=56044	dip=192.168.186.35	dport=443	dhost=cfspro.impots.gouv.fr	policy=3.33	protection=1	useraction="Web Application or AppWall User"	attackname="High Resource Utilization"	threatcategory=DoS	referer=https://cfspro.impots.gouv.fr/mire/accueil.do	user=public	role=public	severity.1=4	vhost.1=cfspro.impots.gouv.fr	apath.1=/mire/assets/images/messagerie.svg	tmodule.1="Activity Tracking Module"	refinecrc.1=3797643026	refine.1=<![CDATA[<ActivityTrackingRef><Protection>anti-DDoS</Protection><Host>cfspro.impots.gouv.fr</Host><Source>80.15.164.98</Source><SourceType>IP</SourceType><ThresholdType>0</ThresholdType><Transactions>45</Transactions></ActivityTrackingRef>]]>	lip.1=127.0.0.1	lport.1=80	req="GET /mire/assets/images/messagerie.svg HTTP/1.1\r\nHost: cfspro.impots.gouv.fr\r\nConnection: keep-alive\r\nsec-ch-ua-platform: \'Windows\'\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36\r\nsec-ch-ua: \'HeadlessChrome\';v=\'141\', \'Not?A_Brand\';v=\'8\', \'Chromium\';v=\'141\'\r\nsec-ch-ua-mobile: ?0\r\nAccept: image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8\r\nSec-Fetch-Site: same-origin\r\nSec-Fetch-Mode: same-origin\r\nSec-Fetch-Dest: image\r\nReferer: https://cfspro.impots.gouv.fr/mire/accueil.do\r\nAccept-Encoding: gzip, deflate, br, zstd\r\nCookie: JSESSIONID=1708E5E92BCxxxxxxxxxxxx6567CE491; lemonldapCFSPro=07f39230e8f71fbcb4eb353d2aeef05b086130c0810dc50c5fa22dcd21464758; mireV2=\'\'; mireV3=\'\'; mireRDV=\'\'; mireRdvV2=\'\'; mirp=s102|awP13\r\n\r\n"
