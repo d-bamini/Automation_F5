@@ -1,0 +1,34 @@
+Circuits Components added a note to the Incident 12/15/2026 22:42
+MISP: L'Attribut 145.242.11.213 dans l'Event 220069 a été ajouté dans la table 'MISP'.
+Circuits Components added a note to the Incident 12/15/2026 22:42
+MISP: L'artefact '86.246.202.46' n'est associé à aucun attribut.
+Circuits Components added a note to the Incident 12/15/2026 22:41
+Résultat de la recherche QRadar
+
+    Rule Name: None
+
+    Source IP: 86.246.202.46
+    Source Port: 53456
+    Destination IP: 145.242.11.213
+    Destination Port: 443
+
+    QID: 103500049
+    Log Source ID: 5355
+    Log Source Name: WAF_VISIO @ OLF6
+
+    Starttime: 1797370709433
+    Device Name: RHN-5ced8c66d532_85_1E_0D_va
+    Tunnel: WAF_DAC_PART_FI
+    Webappname: "Web Applications - All"
+    Attackname: High Resource Utilization
+    Module: Activity Tracking Module
+    Event Subject: Anti DDoS Threshold Exceeded
+    Http Request: GET /oauth2/out.wav
+    Referer: https://cfspart-idp.impots.gouv.fr/oauth2/authorize?authType=ss
+    User-Agent: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1
+    Mode: 2
+    Attackrisk: 3
+
+
+Payload:
+<13>Dec 15 22:38:29 OLF6 appwall	2.1	date="12/15/2026 21:38:28 +00"	milli.1=999	et=Security	sev=critical	subj="Anti DDoS Threshold Exceeded"	evtid=1168466160-1681384563	suppressedCount=0	hostname=RHN-5ced8c66d532_85_1E_0D_va	hostip=172.19.53.100	module="Activity Tracking Module"	devtype="Stand Alone Gateway"	cmip=172.19.53.100	act=2	dir=1	attackrisk=3	engineversion=7.6.33.10	webappname="Web Applications - All"	tunnel=WAF_DAC_PART_FI	proto=HTTPS	SVC=TCP	method=GET	directory=/oauth2/	uri=/oauth2/out.wav	msg="Anti-DDoS Protection Threshold Exceeded\nSource ID: 86.246.202.46\nTPS: 45\nConfigured protection TPS: 45\n\nHost: cfspart-idp.impots.gouv.fr\nRevise anti-DDoS settings if needed\nAuthenticated as Public\n"	sip=86.246.202.46	extip=86.246.202.46	sport=53456	dip=145.242.11.213	dport=443	dhost=cfspart-idp.impots.gouv.fr	policy=3.33	protection=2	useraction="Web Application or AppWall User"	attackname="High Resource Utilization"	threatcategory=DoS	referer=https://cfspart-idp.impots.gouv.fr/oauth2/authorize?authType=ss	user=public	role=public	severity.1=4	vhost.1=cfspart-idp.impots.gouv.fr	apath.1=/oauth2/out.wav	tmodule.1="Activity Tracking Module"	refinecrc.1=3727435138	refine.1=<![CDATA[<ActivityTrackingRef><Protection>anti-DDoS</Protection><Host>cfspart-idp.impots.gouv.fr</Host><Source>86.246.202.46</Source><SourceType>IP</SourceType><ThresholdType>0</ThresholdType><Transactions>45</Transactions></ActivityTrackingRef>]]>	lip.1=127.0.0.1	lport.1=80	req="GET /oauth2/out.wav HTTP/1.1\r\nHost: cfspart-idp.impots.gouv.fr\r\nAccept: */*\r\nSec-Fetch-Site: same-origin\r\nX-Playback-Session-Id: 2F3F1828-96F9-4364-8D23-E9C6FBFB3B85\r\nRange: bytes=0-1\r\nSec-Fetch-Mode: no-cors\r\nUser-Agent: Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\r\nReferer: https://cfspart-idp.impots.gouv.fr/oauth2/authorize?authType=sso&nonce=cEoBHjrQ7Cx7vtVeg2SKRQ&state=537084005198b300f2967205f53ede771825d9fd696eb5fa5ae3d9c0e9c5aa6b&client_id=52ed02940b0f1c57512f2d6fd064dddffccdea03&prompt=login&response_type=code&redirect_uri=https%3A%2F%2Fcfspart.impots.gouv.fr%2F%3Fopenidconnectcallback%3D1&scope=openid+profile+authChoice+otpEscape\r\nAccept-Encoding: identity\r\nSec-Fetch-Dest: audio\r\nAccept-Language: fr-FR,fr;q=0.9\r\nPriority: u=3, i\r\nCookie: SL_ClassKey=0.9.9; __uzmc=7112934682016; __uzmd=1797370708; ctxcfs=3e98869156f4476a880cd135ca33745e5a9c5b2ec6b5f879e9d36fdbaf831a7b; fidgfippartpdata=%7B%22issuerRequestoauth2Path%22%3A%5B%22authorize%22%5D%2C%22issuerRequestoauth2%22%3A%22f9834b0fd3663c86d947a13fa797b05c27d17ab84f5d76fb94f7eeba3c065cb0%22%2C%22keepPdata%22%3A%5B%22issuerRequestoauth2%22%2C%22issuerRequestoauth2Path%22%5D%2C%22_url%22%3A%22aHR0cHM6Ly9jZnNwYXJ0LWlkcC5pbXBvdHMuZ291di5mci9vYXV0aDI%3D%22%2C%22issuerTs%22%3A1797370709%7D; etuix=hlH5dq84uQKx6MyC7YN5V.fz0cMUIAgVT5gK4yv6ZZLUNsTOv7BkKw--; llnglanguage=fr; cfsotp=mS8gM7u1OOr7L9orIXkgGSukC/4eRzZWtdheCGBgfZY|1809197453; __uzma=c43da401-544a-c394-2663-d3ddcd6e901e; __uzmb=1783271687; __uzme=4627\r\nConnection: keep-alive\r\n\r\n"
