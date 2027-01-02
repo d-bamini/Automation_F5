@@ -1,0 +1,18 @@
+Circuits Components added a note to the Incident 09/28/2026 22:20
+MISP: L'artefact '62.238.6.229' n'est associé à aucun attribut.
+System User
+added a note to the Incident 09/28/2026 22:19
+
+      
+      Alerte automatique concernant une détection WAF:
+      Start Time:                                 Sep 28, 2026 10:19:55 PM CEST
+      Source IP:                                  62.238.6.229
+      Event Subject:                              Possible CSRF attack detected in POST
+      Method:                                     POST
+      URI:                                        /module/
+      AttackName:                                 Cross Site Request Forgery
+      AttackRisk:                                 3
+      Referer:                                    https://www.tipi-client.budget.gouv.fradmin/view:modules/load_m
+      Payload:                                    <13>Sep 28 22:19:55 OLF6 appwall	2.1	date="09/28/2026 20:19:54 +00"	milli.1=605	et=Security	sev=critical	subj="Possible CSRF attack detected in POST"	evtid=1593486176-1346488705	hostname=ulp-ng_65_BC_0D_va	hostip=172.19.53.80	module="CSRF Module"	devtype="Stand Alone Gateway"	cmip=172.19.53.80	act=1	dir=1	attackrisk=3	engineversion=7.6.25.0	webappname=WAF_TIPI_CLIENT	tunnel=WAF_TIPI_CLIENT	proto=HTTPS	SVC=TCP	method=POST	directory=/module/	uri=/module/	msg="Illegal HTTP Referer header value was detected in an HTTP POST request, which might indicate a possible Cross Site Request Forgery (CSRF) attack was performed.\n\r\nDescription:\r\nHost: www.tipi-client.budget.gouv.fr\nReferer: https://www.tipi-client.budget.gouv.fradmin/view:modules/load_module:users\n\r\nSuggestion: Revise CSRF settings if needed\r\nError Number: -205\r\n\nAuthenticated as Public\n"	sip=62.238.6.229	extip=62.238.6.229	sport=59322	dip=192.168.186.29	dport=443	dhost=www.tipi-client.budget.gouv.fr	policy=3.33	protection=1	useraction="Web Application or AppWall User"	attackname="Cross Site Request Forgery"	threatcategory="Cross Site Request Forgery"	referer=https://www.tipi-client.budget.gouv.fradmin/view:modules/load_m	user=public	role=public	severity.1=4	vhost.1="<Any Host>"	apath.1=/module/	tmodule.1="CSRF Module"	refinecrc.1=3896316237	refine.1=<![CDATA[<CSRFRefinement><SourceHost>www.tipi-client.budget.gouv.fr</SourceHost><Link></Link><FullSourceHost>www.tipi-client.budget.gouv.fr</FullSourceHost><WebServer>alteon</WebServer><TrustedHost>www.tipi-client.budget.gouv.fradmin</TrustedHost><ExcludedUri>/module/</ExcludedUri></CSRFRefinement>]]>	lip.1=127.0.0.1	lport.1=80	req="POST /module/ HTTP/1.1\r\nHost: www.tipi-client.budget.gouv.fr\r\nUser-Agent: Mozilla/5.0 (Macintosh, Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Safari/605.1.15\r\nContent-Length: 32\r\nContent-Type: application/x-www-form-urlencoded; charset=UTF-8\r\nReferer: https://www.tipi-client.budget.gouv.fradmin/view:modules/load_module:users\r\nAccept-Encoding: gzip\r\nConnection: close\r\n\r\n"      
+      
+    
